@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="extra_customer_info">
+            <block name="kramkit.checkout.fields.document" class="KramKit\CheckoutFields\Block\Adminhtml\Order\DocumentFields"
+                   template="KramKit_CheckoutFields::document/fields.phtml">
+                <arguments>
+                    <argument name="registry_key" xsi:type="string">current_shipment</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

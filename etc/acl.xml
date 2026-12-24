@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="KramKit_CheckoutFields::config" title="Configure checkout fields" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+                <resource id="Magento_Sales::sales">
+                    <resource id="Magento_Sales::sales_operation">
+                        <resource id="Magento_Sales::sales_order">
+                            <resource id="Magento_Sales::actions">
+                                <resource id="KramKit_CheckoutFields::answers" title="View checkout field answers" translate="title"/>
+                                <resource id="KramKit_CheckoutFields::edit" title="Create and correct checkout answers" translate="title"/>
+                                <resource id="KramKit_CheckoutFields::download" title="Download checkout attachments" translate="title"/>
+                                <resource id="KramKit_CheckoutFields::report" title="View checkout field analytics" translate="title"/>
+                            </resource>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

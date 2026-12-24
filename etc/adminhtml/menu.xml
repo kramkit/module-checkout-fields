@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="KramKit_CheckoutFields::report" title="Checkout field analytics" module="KramKit_CheckoutFields"
+             sortOrder="70" parent="Magento_Sales::sales_operation" action="kramkitfields/report/index"
+             resource="KramKit_CheckoutFields::report"/>
+    </menu>
+</config>

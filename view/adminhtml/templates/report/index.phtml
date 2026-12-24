@@ -1,0 +1,77 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$r = $block->getData('report');
+$percent = static fn(int $count): float => $r['total'] ? round($count * 100 / $r['total'], 1) : 0.0;
+?>
+<div class="kk-answer-report">
+    <p><?= $escaper->escapeHtml(__('Only answers shared with the Orders grid are included. Dates use UTC and include both endpoints.')) ?></p>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('kramkitfields/report/index')) ?>" method="get">
+        <label><?= $escaper->escapeHtml(__('Store view')) ?>
+            <select name="store" class="admin__control-select">
+                <option value="0"><?= $escaper->escapeHtml(__('All store views')) ?></option>
+                <?php foreach ($block->getData('stores') as $store): ?>
+                    <option value="<?= (int)$store->getId() ?>" <?= $r['store'] == $store->getId() ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($store->getName() . ' (' . $store->getCode() . ')') ?>
+                    </option>
+                <?php endforeach ?>
+            </select>
+        </label>
+        <?php foreach (['from' => __('From'), 'to' => __('Through')] as $key => $label): ?>
+            <label><?= $escaper->escapeHtml($label) ?>
+                <input class="admin__control-text" type="date" required name="<?= $escaper->escapeHtmlAttr($key) ?>"
+                       value="<?= $escaper->escapeHtmlAttr($r[$key]) ?>">
+            </label>
+        <?php endforeach ?>
+        <button class="action-primary" type="submit"><?= $escaper->escapeHtml(__('Apply filters')) ?></button>
+    </form>
+    <div class="kk-answer-stat">
+        <div><strong><?= (int)$r['total'] ?></strong><?= $escaper->escapeHtml(__('Orders placed')) ?></div>
+        <div><strong><?= (int)$r['answered'] ?></strong><?= $escaper->escapeHtml(__('Orders with shared answers')) ?></div>
+        <div><strong><?= (float)$percent($r['answered']) ?>%</strong><?= $escaper->escapeHtml(__('Share of orders')) ?></div>
+    </div>
+    <?php if (!$r['fields']): ?>
+        <p class="message message-notice"><?= $escaper->escapeHtml(__('No shared answers in this period. Check the store view, dates and grid visibility of each field.')) ?></p>
+    <?php else: ?>
+        <h2><?= $escaper->escapeHtml(__('Answers by field')) ?></h2>
+        <p><?= $escaper->escapeHtml(__('Shares use all orders in this period, including orders where a question was hidden.')) ?></p>
+        <table class="data-grid">
+            <thead><tr>
+                <?php foreach ([__('Field'), __('Code'), __('Orders'), __('Share of orders')] as $title): ?>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml($title) ?></th>
+                <?php endforeach ?>
+            </tr></thead>
+            <tbody>
+                <?php foreach ($r['fields'] as $field): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($field['label']) ?></td>
+                        <td><code><?= $escaper->escapeHtml($field['code']) ?></code></td>
+                        <td><?= (int)$field['orders'] ?></td>
+                        <td><meter min="0" max="<?= (int)$r['total'] ?>" value="<?= (int)$field['orders'] ?>"></meter>
+                            <?= (float)$percent($field['orders']) ?>%</td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+        <?php if ($r['choices']): ?>
+            <h2><?= $escaper->escapeHtml(__('Top 20 choices')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('Single choices and checked boxes only. Free text and file names stay out of this table.')) ?></p>
+            <table class="data-grid">
+                <thead><tr>
+                    <?php foreach ([__('Code'), __('Choice'), __('Orders')] as $title): ?>
+                        <th class="data-grid-th"><?= $escaper->escapeHtml($title) ?></th>
+                    <?php endforeach ?>
+                </tr></thead>
+                <tbody>
+                <?php foreach ($r['choices'] as $choice): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($choice['code']) ?></td>
+                        <td><?= $escaper->escapeHtml($choice['answer']) ?></td>
+                        <td><?= (int)$choice['orders'] ?></td>
+                    </tr>
+                <?php endforeach ?>
+                </tbody>
+            </table>
+        <?php endif ?>
+    <?php endif ?>
+</div>

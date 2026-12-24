@@ -1,0 +1,65 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+$values = $block->getData('values');
+?>
+<fieldset class="questions">
+    <legend><?= $escaper->escapeHtml($block->getData('title')) ?></legend>
+    <input type="hidden" name="kk_fields_present" value="1">
+    <?php foreach ($block->getData('fields') as $field):
+        $type = $field['type'];
+        $code = $field['code'];
+        $id = 'kk-field-' . $code;
+        $name = 'kk_fields[' . $code . ']';
+        $raw = $values[$code] ?? '';
+        $value = is_string($raw) ? $raw : '';
+        $required = $field['required'] ? 'required' : '';
+        $multi = $type === 'multiselect';
+        ?>
+        <label for="<?= $escaper->escapeHtmlAttr($id) ?>">
+            <?= $escaper->escapeHtml($field['label']) ?>
+            <?php if (!$required): ?><small><?= $escaper->escapeHtml(__('Optional')) ?></small><?php endif ?>
+        </label>
+        <?php if ($field['hint'] !== ''): ?><small><?= $escaper->escapeHtml($field['hint']) ?></small><?php endif ?>
+        <?php if ($type === 'checkbox'): ?>
+            <input id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>"
+                   type="checkbox" value="1" <?= $value === '1' ? 'checked' : '' ?> <?= /* @noEscape */ $required ?>>
+        <?php elseif ($type === 'file'): ?>
+            <div data-kk-upload="<?= $escaper->escapeUrl($block->getUrl('kramkitfields/file/upload')) ?>"
+                 data-code="<?= $escaper->escapeHtmlAttr($code) ?>"
+                 data-error="<?= $escaper->escapeHtmlAttr(__('The file could not be uploaded. Try again.')) ?>">
+                <input type="file" accept=".jpg,.jpeg,.png,.txt" id="<?= $escaper->escapeHtmlAttr($id) ?>">
+                <input type="hidden" name="<?= $escaper->escapeHtmlAttr($name) ?>"
+                       value="<?= $escaper->escapeHtmlAttr($value) ?>">
+                <small><?= $escaper->escapeHtml(__('JPG, PNG or UTF-8 TXT. Up to 2 MiB and 8 megapixels.')) ?></small>
+                <span role="status"><?= $escaper->escapeHtml($value ? ($block->getData('files')[$code] ?? __('File attached')) : '') ?></span>
+                <button type="button" <?= $value ? '' : 'hidden' ?>><?= $escaper->escapeHtml(__('Remove file')) ?></button>
+            </div>
+        <?php elseif ($field['options']): ?>
+            <select id="<?= $escaper->escapeHtmlAttr($id) ?>" <?= /* @noEscape */ $required ?>
+                    name="<?= $escaper->escapeHtmlAttr($name . ($multi ? '[]' : '')) ?>" <?= $multi ? 'multiple' : '' ?>>
+                <?php if (!$multi): ?><option value=""><?= $escaper->escapeHtml(__('Select')) ?></option><?php endif ?>
+                <?php foreach ($field['options'] as $option): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($option['value']) ?>"
+                        <?= in_array($option['value'], (array)$raw, true) ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($option['label']) ?>
+                    </option>
+                <?php endforeach ?>
+            </select>
+        <?php elseif ($type === 'textarea'): ?>
+            <textarea id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>"
+                      placeholder="<?= $escaper->escapeHtmlAttr($field['placeholder']) ?>" rows="3"
+                      maxlength="<?= (int)$field['maxLength'] ?>" <?= /* @noEscape */ $required ?>><?= $escaper->escapeHtml($value) ?></textarea>
+        <?php else: ?>
+            <input id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>"
+                   type="<?= $escaper->escapeHtmlAttr($type === 'number' ? 'text' : $type) ?>"
+                   <?php if ($type === 'number'): ?>inputmode="decimal"<?php endif ?>
+                   value="<?= $escaper->escapeHtmlAttr($value) ?>" maxlength="<?= (int)$field['maxLength'] ?>"
+                   placeholder="<?= $escaper->escapeHtmlAttr($field['placeholder']) ?>" <?= /* @noEscape */ $required ?>>
+        <?php endif ?>
+    <?php endforeach ?>
+    <?php if ($block->getData('has_dependencies')): ?>
+        <button type="submit" name="action" value="options" class="link" formnovalidate>
+            <?= $escaper->escapeHtml(__('Update follow-up questions')) ?>
+        </button>
+    <?php endif ?>
+</fieldset>

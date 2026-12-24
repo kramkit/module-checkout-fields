@@ -1,0 +1,64 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+$fields = $block->getData('fields');
+$values = $block->getData('values');
+$context = array_intersect_key($block->getData('context'), array_flip(['country', 'shipping', 'payment']));
+?>
+<fieldset class="admin__fieldset kramkit-order-inputs"
+          data-context="<?= $escaper->escapeHtmlAttr(json_encode($context, JSON_THROW_ON_ERROR)) ?>">
+    <?php foreach ($fields as $field): ?>
+        <?php
+        $id = 'kramkit-order-field-' . $field['code'];
+        $value = $values[$field['code']] ?? '';
+        $type = $field['type'];
+        $multiple = $type === 'multiselect';
+        ?>
+        <div class="admin__field<?= $field['required'] ? ' _required' : '' ?>"
+             data-code="<?= $escaper->escapeHtmlAttr($field['code']) ?>"
+             data-conditions="<?= $escaper->escapeHtmlAttr(json_encode(
+                 $field['conditions'],
+                 JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE
+             )) ?>">
+            <label for="<?= $escaper->escapeHtmlAttr($id) ?>" class="admin__field-label">
+                <span><?= $escaper->escapeHtml($field['label']) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <?php if (in_array($type, ['select', 'radio', 'multiselect'], true)): ?>
+                    <select id="<?= $escaper->escapeHtmlAttr($id) ?>"
+                            class="<?= $multiple ? 'admin__control-multiselect' : 'admin__control-select' ?>"
+                            <?= $multiple ? 'multiple' : '' ?>>
+                        <?php if (!$multiple): ?>
+                            <option value=""><?= $escaper->escapeHtml(__('Please select')) ?></option>
+                        <?php endif; ?>
+                        <?php foreach ($field['options'] as $option): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($option['value']) ?>"
+                                <?= in_array($option['value'], (array)$value, true) ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($option['label']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                <?php elseif ($type === 'checkbox'): ?>
+                    <input id="<?= $escaper->escapeHtmlAttr($id) ?>" type="checkbox"
+                           class="admin__control-checkbox" value="1" <?= $value === '1' ? 'checked' : '' ?>/>
+                    <label for="<?= $escaper->escapeHtmlAttr($id) ?>"></label>
+                <?php elseif ($type === 'textarea'): ?>
+                    <textarea id="<?= $escaper->escapeHtmlAttr($id) ?>" class="admin__control-textarea"
+                              placeholder="<?= $escaper->escapeHtmlAttr($field['placeholder']) ?>"
+                              maxlength="<?= (int)$field['maxLength'] ?>"><?= $escaper->escapeHtml(
+                                  is_string($value) ? $value : ''
+                              ) ?></textarea>
+                <?php else: ?>
+                    <input id="<?= $escaper->escapeHtmlAttr($id) ?>" class="admin__control-text"
+                           type="<?= $escaper->escapeHtmlAttr($type === 'number' ? 'text' : $type) ?>"
+                           <?= $type === 'number' ? 'inputmode="decimal"' : '' ?>
+                           value="<?= $escaper->escapeHtmlAttr(is_string($value) ? $value : '') ?>"
+                           placeholder="<?= $escaper->escapeHtmlAttr($field['placeholder']) ?>"
+                           maxlength="<?= (int)$field['maxLength'] ?>"/>
+                <?php endif; ?>
+                <?php if ($field['hint'] !== ''): ?>
+                    <div class="admin__field-note"><?= $escaper->escapeHtml($field['hint']) ?></div>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</fieldset>

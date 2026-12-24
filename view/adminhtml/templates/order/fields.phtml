@@ -1,0 +1,32 @@
+<?php
+/** @var \KramKit\CheckoutFields\Block\OrderFields $block */
+use KramKit\CheckoutFields\Model\Records;
+$rows = $block->rows();
+if (!$rows) {
+    return;
+}
+?>
+<section class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $escaper->escapeHtml(__('Checkout fields')) ?></span>
+    </div>
+    <div class="admin__table-wrapper">
+        <table class="admin__table-secondary">
+            <?php foreach ($rows as $row): ?>
+                <tr>
+                    <th scope="row"><?= $escaper->escapeHtml($row['label']) ?>
+                        <small>(<?= $escaper->escapeHtml($row['code']) ?>)</small>
+                    </th>
+                    <td>
+                        <?= /* @noEscape */ nl2br($escaper->escapeHtml(Records::display($row))) ?>
+                        <?php if (($row['type'] ?? '') === 'file' && $block->canDownload()): ?>
+                            <a href="<?= $escaper->escapeUrl($block->downloadUrl($row['code'])) ?>">
+                                <?= $escaper->escapeHtml(__('Download attachment')) ?>
+                            </a>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach ?>
+        </table>
+    </div>
+</section>

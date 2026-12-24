@@ -1,0 +1,54 @@
+<!-- ko if: fields.length -->
+<section class="kramkit-checkout-fields" data-bind="visible: fields.some(isVisible)">
+    <div class="step-title" data-role="title" data-bind="text: title"></div>
+    <!-- ko foreach: fields -->
+    <!-- ko if: $parent.isVisible($data) -->
+    <div class="field kramkit-checkout-field" data-bind="css: {required: definition.required, 'field-error': error}">
+        <!-- ko if: definition.type !== 'checkbox' && definition.type !== 'radio' -->
+        <label class="label" data-bind="attr: {for: id}"><span data-bind="text: definition.label"></span></label>
+        <!-- /ko -->
+        <!-- ko if: definition.type === 'radio' -->
+        <span class="label" data-bind="attr: {id: id + '-label'}"><span data-bind="text: definition.label"></span></span>
+        <!-- /ko -->
+        <div class="control">
+            <!-- ko if: definition.type === 'file' -->
+            <input type="file" accept=".txt,.jpg,.jpeg,.png" data-bind="attr: {id: id, 'aria-required': definition.required, 'aria-invalid': !!error(), 'aria-describedby': id + '-description'}, event: {change: $parent.upload}, disable: uploading" />
+            <small data-bind="i18n: 'JPG, PNG or UTF-8 TXT. Up to 2 MiB and 8 megapixels.'"></small>
+            <span role="status" data-bind="visible: uploading, i18n: 'Uploading…'"></span>
+            <div data-bind="visible: fileName">
+                <span data-bind="text: fileName"></span>
+                <button type="button" class="action secondary" data-bind="click: $parent.remove, disable: uploading, i18n: 'Remove file'"></button>
+            </div>
+            <!-- /ko -->
+            <!-- ko if: ['text', 'email', 'tel', 'number', 'date'].indexOf(definition.type) !== -1 -->
+            <input class="input-text" data-bind="attr: {id: id, type: definition.type, placeholder: definition.placeholder, required: definition.required, 'aria-invalid': !!error(), 'aria-describedby': id + '-description'}, textInput: value" />
+            <!-- /ko -->
+            <!-- ko if: definition.type === 'textarea' -->
+            <textarea class="input-text" data-bind="attr: {id: id, placeholder: definition.placeholder, required: definition.required, 'aria-invalid': !!error(), 'aria-describedby': id + '-description'}, textInput: value"></textarea>
+            <!-- /ko -->
+            <!-- ko if: definition.type === 'select' -->
+            <select data-bind="attr: {id: id, required: definition.required, 'aria-invalid': !!error(), 'aria-describedby': id + '-description'}, options: definition.options, optionsText: 'label', optionsValue: 'value', optionsCaption: $t('Please select an option'), value: value"></select>
+            <!-- /ko -->
+            <!-- ko if: definition.type === 'multiselect' -->
+            <select multiple="multiple" data-bind="attr: {id: id, required: definition.required, 'aria-invalid': !!error(), 'aria-describedby': id + '-description'}, options: definition.options, optionsText: 'label', optionsValue: 'value', selectedOptions: value"></select>
+            <!-- /ko -->
+            <!-- ko if: definition.type === 'radio' -->
+            <div class="kramkit-checkout-options" role="radiogroup" data-bind="attr: {'aria-labelledby': id + '-label', 'aria-describedby': id + '-description', 'aria-required': definition.required, 'aria-invalid': !!error()}">
+                <!-- ko foreach: definition.options -->
+                <label class="kramkit-checkout-option"><input type="radio" data-bind="attr: {id: $index() === 0 ? $parent.id : $parent.id + '-' + $index(), name: $parent.id}, checked: $parent.value, checkedValue: value" /> <span data-bind="text: label"></span></label>
+                <!-- /ko -->
+            </div>
+            <!-- /ko -->
+            <!-- ko if: definition.type === 'checkbox' -->
+            <label class="kramkit-checkout-option"><input type="checkbox" data-bind="attr: {id: id, required: definition.required, 'aria-required': definition.required, 'aria-invalid': !!error(), 'aria-describedby': id + '-description'}, checked: value, checkedValue: '1'" /> <span data-bind="text: definition.label"></span></label>
+            <!-- /ko -->
+            <div class="kramkit-checkout-description" data-bind="attr: {id: id + '-description'}">
+                <!-- ko if: definition.hint --><div class="note" data-bind="text: definition.hint"></div><!-- /ko -->
+                <!-- ko if: error --><div class="mage-error" role="alert" data-bind="text: error"></div><!-- /ko -->
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+    <!-- /ko -->
+</section>
+<!-- /ko -->

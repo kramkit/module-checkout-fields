@@ -1,0 +1,73 @@
+type Cart {
+    kramkit_checkout_fields: [KramKitCheckoutField!]! @resolver(class: "KramKit\\CheckoutFields\\Model\\Resolver\\CartFields") @doc(description: "Eligible checkout fields in display order, with dynamic conditions and saved values.")
+}
+
+type KramKitCheckoutField {
+    code: String!
+    label: String!
+    type: String!
+    position: String!
+    required: Boolean!
+    hint: String!
+    placeholder: String!
+    max_length: Int!
+    options: [KramKitCheckoutOption!]!
+    conditions: KramKitCheckoutConditions!
+    values: [String!]!
+    file_name: String
+}
+
+type KramKitCheckoutOption {
+    value: String!
+    label: String!
+}
+
+type KramKitCheckoutConditions {
+    countries: [String!]
+    shipping: [String!]
+    payment: [String!]
+    parent: String
+    equals: String
+    match: String @doc(description: "Combines rule groups using all or any. Legacy conditions must also match.")
+    rules: [KramKitCheckoutConditionGroup!] @doc(description: "Shopper-dependent rules after the server evaluates cart and customer context.")
+}
+
+type KramKitCheckoutConditionGroup {
+    match: String!
+    rules: [KramKitCheckoutConditionRule!]!
+}
+
+type KramKitCheckoutConditionRule {
+    type: String!
+    values: [String!]
+    field: String
+    value: String
+}
+
+type Mutation {
+    setKramKitCheckoutFields(input: KramKitCheckoutFieldsInput!): KramKitCheckoutFieldsOutput! @resolver(class: "KramKit\\CheckoutFields\\Model\\Resolver\\SaveFields") @doc(description: "Replace the current cart's checkout answers. Send an empty list to clear the draft.")
+}
+
+input KramKitCheckoutFieldsInput {
+    cart_id: String!
+    answers: [KramKitCheckoutAnswerInput!]!
+}
+
+input KramKitCheckoutAnswerInput {
+    code: String!
+    values: [String!]!
+}
+
+type KramKitCheckoutFieldsOutput {
+    cart: Cart!
+}
+
+type CustomerOrder {
+    kramkit_checkout_answers: [KramKitCheckoutAnswer!]! @resolver(class: "KramKit\\CheckoutFields\\Model\\Resolver\\CustomerAnswers")
+}
+
+type KramKitCheckoutAnswer {
+    code: String!
+    label: String!
+    display: String!
+}

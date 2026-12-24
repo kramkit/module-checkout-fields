@@ -1,0 +1,8 @@
+.kk-answer-report { max-width: 115rem; }
+.kk-answer-report form, .kk-answer-stat { display: flex; flex-wrap: wrap; gap: 1.6rem; margin: 2rem 0; align-items: end; }
+.kk-answer-report label { display: grid; gap: .7rem; font-weight: 600; }
+.kk-answer-stat div { flex: 1 1 22rem; padding: 2rem; background: #eff6f5; border-left: 4px solid #11736a; color: #263f43; }
+.kk-answer-stat strong { display: block; font-size: 3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kk-answer-report h2 { margin: 3.2rem 0 .8rem; }
+.kk-answer-report meter { width: min(20vw, 26rem); margin-right: 1rem; vertical-align: middle; }
+.kk-answer-report td { overflow-wrap: anywhere; }

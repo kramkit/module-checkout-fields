@@ -1,0 +1,46 @@
+[
+    {
+        "code": "custom_print",
+        "type": "checkbox",
+        "label": "Add a custom print",
+        "grid": true,
+        "conditions": {
+            "match": "any",
+            "rules": [
+                {
+                    "match": "all",
+                    "rules": [
+                        {"type": "categories", "values": ["35"]},
+                        {"type": "attribute", "code": "printable", "values": ["1"]}
+                    ]
+                },
+                {
+                    "match": "all",
+                    "rules": [
+                        {"type": "skus", "values": ["PRINT-BOX", "PRINT-CARD"]},
+                        {"type": "minSubtotal", "value": "50"}
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "code": "artwork",
+        "type": "file",
+        "label": "Artwork",
+        "required": true,
+        "hint": "Attach a PNG, JPG or UTF-8 text file up to 2 MiB.",
+        "conditions": {"parent": "custom_print", "equals": "1"}
+    },
+    {
+        "code": "finish",
+        "type": "radio",
+        "label": "Finish",
+        "options": [{"value": "matte", "label": "Matte"}, {"value": "gloss", "label": "Gloss"}],
+        "customer": true,
+        "email": true,
+        "grid": true,
+        "documents": true,
+        "conditions": {"parent": "custom_print", "equals": "1"}
+    }
+]

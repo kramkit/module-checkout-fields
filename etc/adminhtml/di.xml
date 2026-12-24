@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Sales\Block\Adminhtml\Order\Create\Data">
+        <plugin name="kramkit_checkout_fields_admin_create" type="KramKit\CheckoutFields\Plugin\AdminCreateBlock"/>
+    </type>
+    <type name="Magento\Ui\Component\Listing\Columns">
+        <plugin name="kramkit_checkout_fields_columns" type="KramKit\CheckoutFields\Plugin\GridColumns"/>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <plugin name="kramkit_checkout_fields_grid" type="KramKit\CheckoutFields\Plugin\GridCollection"/>
+    </type>
+</config>

@@ -1,0 +1,76 @@
+{
+    "quote": {
+        "column": {
+            "kramkit_field_draft": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "kramkit_field_answers": true,
+            "kramkit_field_summary": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "kramkit_field_summary": true
+        }
+    },
+    "kramkit_checkout_field_history": {
+        "column": {
+            "history_id": true,
+            "order_id": true,
+            "actor_id": true,
+            "actor_name": true,
+            "updated_at": true,
+            "before_answers": true,
+            "after_answers": true,
+            "reason": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_CHECKOUT_FIELD_HISTORY_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        },
+        "index": {
+            "KRAMKIT_CHECKOUT_FIELD_HISTORY_ORDER_ID": true
+        }
+    },
+    "kramkit_field_file": {
+        "column": {
+            "token_hash": true,
+            "quote_id": true,
+            "store_id": true,
+            "customer_id": true,
+            "field_code": true,
+            "order_id": true,
+            "filename": true,
+            "payload": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_FIELD_FILE_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        },
+        "index": {
+            "KRAMKIT_FIELD_FILE_ORDER_ID": true,
+            "KRAMKIT_FIELD_FILE_QUOTE_ID_CREATED_AT": true,
+            "KRAMKIT_FIELD_FILE_ORDER_ID_CREATED_AT": true
+        }
+    },
+    "kramkit_field_index": {
+        "column": {
+            "order_id": true,
+            "store_id": true,
+            "field_code": true,
+            "label": true,
+            "kind": true,
+            "answer": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_FIELD_INDEX_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        },
+        "index": {
+            "KRAMKIT_FIELD_INDEX_FIELD_CODE_STORE_ID": true
+        }
+    }
+}
