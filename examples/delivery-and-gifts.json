@@ -1,0 +1,41 @@
+[
+    {
+        "code": "delivery_note",
+        "type": "textarea",
+        "label": "Delivery note",
+        "position": "shipping",
+        "hint": "Where should the driver leave your parcel? Please leave out door codes.",
+        "maxLength": 300,
+        "conditions": {"cart": "physical"}
+    },
+    {
+        "code": "gift",
+        "type": "checkbox",
+        "label": "This is a gift",
+        "customer": true
+    },
+    {
+        "code": "greeting",
+        "type": "textarea",
+        "label": "Gift message",
+        "placeholder": "Write a short greeting",
+        "maxLength": 240,
+        "required": true,
+        "customer": true,
+        "email": true,
+        "conditions": {"parent": "gift", "equals": "1"}
+    },
+    {
+        "code": "wrap",
+        "type": "radio",
+        "label": "Gift wrap",
+        "options": [
+            {"value": "blue", "label": "Ocean blue"},
+            {"value": "red", "label": "Red"},
+            {"value": "none", "label": "No wrapping"}
+        ],
+        "customer": true,
+        "grid": true,
+        "conditions": {"parent": "gift", "equals": "1", "cart": "physical"}
+    }
+]

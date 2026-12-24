@@ -1,0 +1,10 @@
+<?php
+/** @var \KramKit\CheckoutFields\Block\Adminhtml\Order\DocumentFields $block */
+use KramKit\CheckoutFields\Model\Records;
+?>
+<?php foreach ($block->rows() as $row): ?>
+    <tr>
+        <th scope="row"><?= $escaper->escapeHtml($row['label']) ?></th>
+        <td><?= /* @noEscape */ nl2br($escaper->escapeHtml(Records::display($row))) ?></td>
+    </tr>
+<?php endforeach; ?>

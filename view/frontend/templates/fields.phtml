@@ -1,0 +1,17 @@
+<?php
+/** @var \KramKit\CheckoutFields\Block\OrderFields $block */
+use KramKit\CheckoutFields\Model\Records;
+$rows = $block->rows();
+if (!$rows) {
+    return;
+}
+?>
+<section class="block block-order-details-view">
+    <div class="block-title"><strong><?= $escaper->escapeHtml(__('Additional order details')) ?></strong></div>
+    <dl class="block-content">
+        <?php foreach ($rows as $row): ?>
+            <dt><?= $escaper->escapeHtml($row['label']) ?></dt>
+            <dd><?= /* @noEscape */ nl2br($escaper->escapeHtml(Records::display($row))) ?></dd>
+        <?php endforeach ?>
+    </dl>
+</section>

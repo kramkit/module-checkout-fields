@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote" resource="checkout">
+        <column xsi:type="mediumtext" name="kramkit_field_draft" nullable="true" comment="Encrypted Checkout Field Draft"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="mediumtext" name="kramkit_field_answers" nullable="true" comment="Encrypted Checkout Field Answers"/>
+        <column xsi:type="text" name="kramkit_field_summary" nullable="true" comment="Checkout Fields Selected for the Grid"/>
+    </table>
+    <table name="sales_order_grid" resource="sales">
+        <column xsi:type="text" name="kramkit_field_summary" nullable="true" comment="Checkout Fields Selected for the Grid"/>
+    </table>
+    <table name="kramkit_checkout_field_history" resource="sales" engine="innodb" comment="Kramkit Checkout Field History">
+        <column xsi:type="int" name="history_id" unsigned="true" identity="true" nullable="false" comment="History Id"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order Id"/>
+        <column xsi:type="int" name="actor_id" unsigned="true" nullable="false" comment="Actor Id"/>
+        <column xsi:type="varchar" name="actor_name" length="255" nullable="false" comment="Actor Name"/>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Updated At"/>
+        <column xsi:type="mediumtext" name="before_answers" nullable="true" comment="Before Answers"/>
+        <column xsi:type="mediumtext" name="after_answers" nullable="true" comment="After Answers"/>
+        <column xsi:type="varchar" name="reason" length="255" nullable="false" comment="Reason"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_CHECKOUT_FIELD_HISTORY_ORDER_ID_SALES_ORDER_ENTITY_ID" table="kramkit_checkout_field_history" column="order_id" referenceTable="sales_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_CHECKOUT_FIELD_HISTORY_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+    </table>
+    <table name="kramkit_field_file" resource="sales" engine="innodb" comment="Kramkit Field File">
+        <column xsi:type="varchar" name="token_hash" length="64" nullable="false" comment="Token Hash"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="false" comment="Quote Id"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Store Id"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="false" comment="Customer Id"/>
+        <column xsi:type="varchar" name="field_code" length="48" nullable="false" comment="Field Code"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order Id"/>
+        <column xsi:type="text" name="filename" nullable="false" comment="Filename"/>
+        <column xsi:type="mediumtext" name="payload" nullable="false" comment="Payload"/>
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="token_hash"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FIELD_FILE_ORDER_ID_SALES_ORDER_ENTITY_ID" table="kramkit_field_file" column="order_id" referenceTable="sales_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_FIELD_FILE_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+        <index referenceId="KRAMKIT_FIELD_FILE_QUOTE_ID_CREATED_AT" indexType="btree">
+            <column name="quote_id"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="KRAMKIT_FIELD_FILE_ORDER_ID_CREATED_AT" indexType="btree">
+            <column name="order_id"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="kramkit_field_index" resource="sales" engine="innodb" comment="Kramkit Field Index">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order Id"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Store Id"/>
+        <column xsi:type="varchar" name="field_code" length="48" nullable="false" comment="Field Code"/>
+        <column xsi:type="varchar" name="label" length="255" nullable="false" comment="Label"/>
+        <column xsi:type="varchar" name="kind" length="16" nullable="false" comment="Kind"/>
+        <column xsi:type="text" name="answer" nullable="false" comment="Answer"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+            <column name="field_code"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FIELD_INDEX_ORDER_ID_SALES_ORDER_ENTITY_ID" table="kramkit_field_index" column="order_id" referenceTable="sales_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_FIELD_INDEX_FIELD_CODE_STORE_ID" indexType="btree">
+            <column name="field_code"/>
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>

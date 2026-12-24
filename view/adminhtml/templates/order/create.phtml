@@ -1,0 +1,35 @@
+<?php
+/** @var \KramKit\CheckoutFields\Block\Adminhtml\Order\CreateFields $block */
+use KramKit\CheckoutFields\Model\Admin\CreateAnswers;
+
+$form = $block->form();
+$partial = $block->getData('partial');
+?>
+<?php if (!$partial): ?>
+<div id="order-kramkit_fields">
+<?php endif; ?>
+    <?php if ($form['fields']): ?>
+        <section class="admin__page-section">
+            <div class="admin__page-section-title">
+                <span class="title"><?= $escaper->escapeHtml($form['title']) ?></span>
+            </div>
+            <div class="admin__page-section-content">
+                <?= /* @noEscape */ $block->getLayout()->createBlock(\Magento\Framework\View\Element\Template::class)
+                    ->setTemplate('KramKit_CheckoutFields::order/inputs.phtml')
+                    ->setData($form)->toHtml() ?>
+            </div>
+        </section>
+    <?php endif; ?>
+    <?php if (!empty($form['has_fields'])): ?>
+        <input type="hidden" name="<?= $escaper->escapeHtmlAttr(CreateAnswers::QUOTE_KEY) ?>"
+               value="<?= $escaper->escapeHtmlAttr($form['identity']) ?>"/>
+        <input type="hidden" name="<?= $escaper->escapeHtmlAttr(CreateAnswers::POST_KEY) ?>"
+               class="kramkit-order-answers"
+               value="<?= $escaper->escapeHtmlAttr(json_encode(
+                   (object)$form['values'],
+                   JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE
+               )) ?>"/>
+    <?php endif; ?>
+<?php if (!$partial): ?>
+</div>
+<?php endif; ?>

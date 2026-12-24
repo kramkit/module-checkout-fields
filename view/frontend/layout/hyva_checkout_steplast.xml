@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="column.main">
+            <block name="kramkit.checkout.fields.hyva.final" before="hyva.checkout.navigation"
+                   ifconfig="kramkit_checkoutfields/general/enabled"
+                   template="KramKit_CheckoutFields::hyva/fields.phtml">
+                <arguments>
+                    <argument name="position" xsi:type="string">final</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

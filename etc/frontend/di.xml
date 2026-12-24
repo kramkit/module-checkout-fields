@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Model\CompositeConfigProvider">
+        <arguments>
+            <argument name="configProviders" xsi:type="array">
+                <item name="kramkit_checkout_fields" xsi:type="object">KramKit\CheckoutFields\Model\ConfigProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="KramKit\Checkout\Block\Checkout">
+        <plugin name="kramkit_checkout_fields_review" type="KramKit\CheckoutFields\Plugin\Review"/>
+    </type>
+    <type name="KramKit\Checkout\Model\Payment">
+        <plugin name="kramkit_checkout_fields_place" type="KramKit\CheckoutFields\Plugin\Review"/>
+    </type>
+</config>

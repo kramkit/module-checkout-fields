@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="order_additional_info">
+            <block name="kramkit.checkout.fields" class="KramKit\CheckoutFields\Block\OrderFields" template="KramKit_CheckoutFields::order/fields.phtml"/>
+            <block name="kramkit.checkout.fields.edit" class="KramKit\CheckoutFields\Block\Adminhtml\Order\EditFields"
+                   template="KramKit_CheckoutFields::order/edit.phtml" after="kramkit.checkout.fields"/>
+        </referenceContainer>
+    </body>
+</page>

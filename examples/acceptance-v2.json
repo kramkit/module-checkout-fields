@@ -1,0 +1,118 @@
+[
+  {
+    "code": "delivery_note",
+    "type": "textarea",
+    "label": "Delivery note",
+    "position": "shipping",
+    "grid": true,
+    "required": true,
+    "conditions": {
+      "cart": "physical",
+      "countries": [
+        "US"
+      ]
+    }
+  },
+  {
+    "code": "gift",
+    "label": "This is a gift",
+    "type": "checkbox",
+    "customer": true
+  },
+  {
+    "code": "greeting",
+    "label": "Gift message",
+    "type": "text",
+    "required": true,
+    "customer": true,
+    "email": true,
+    "conditions": {
+      "parent": "gift",
+      "equals": "1"
+    }
+  },
+  {
+    "code": "wrap",
+    "label": "Gift wrap",
+    "type": "select",
+    "customer": true,
+    "grid": true,
+    "options": [
+      {
+        "value": "blue",
+        "label": "Ocean blue"
+      },
+      {
+        "value": "red",
+        "label": "Red"
+      }
+    ],
+    "conditions": {
+      "parent": "gift",
+      "equals": "1"
+    },
+    "documents": true
+  },
+  {
+    "code": "reference",
+    "label": "Purchase reference",
+    "type": "text",
+    "conditions": {
+      "payment": [
+        "checkmo"
+      ]
+    }
+  },
+  {
+    "code": "packing",
+    "type": "text",
+    "label": "Packing instructions",
+    "grid": true,
+    "documents": true,
+    "conditions": {
+      "match": "any",
+      "rules": [
+        {
+          "match": "all",
+          "rules": [
+            {
+              "type": "categories",
+              "values": [
+                "35"
+              ]
+            },
+            {
+              "type": "attribute",
+              "code": "kk_tone",
+              "values": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "match": "all",
+          "rules": [
+            {
+              "type": "countries",
+              "values": [
+                "FR"
+              ]
+            },
+            {
+              "type": "payment",
+              "values": [
+                "checkmo"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "code": "proof",
+    "type": "file",
+    "label": "Attach artwork"
+  }
+]

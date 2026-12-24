@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+$position = (string)$block->getData('position');
+?>
+<section hidden class="mt-6 space-y-4"
+         wire:ignore
+         data-kramkit-hyva-fields="<?= $escaper->escapeHtmlAttr($position) ?>"
+         aria-labelledby="kramkit-hyva-title-<?= $escaper->escapeHtmlAttr($position) ?>"
+         data-save-url="<?= $escaper->escapeUrl($block->getUrl('kramkitfields/hyva/fields')) ?>"
+         data-upload-url="<?= $escaper->escapeUrl($block->getUrl('kramkitfields/file/upload')) ?>"
+         data-save-error="<?= $escaper->escapeHtmlAttr(__('Your answers could not be saved. Please try again.')) ?>"
+         data-upload-error="<?= $escaper->escapeHtmlAttr(__('The file could not be uploaded. Please try again.')) ?>"
+         data-upload-limit="<?= $escaper->escapeHtmlAttr(__('Check the file and cart. The upload limit is 2 MiB.')) ?>"
+         data-remove-file="<?= $escaper->escapeHtmlAttr(__('Remove file')) ?>"
+         data-select="<?= $escaper->escapeHtmlAttr(__('Please select')) ?>">
+    <h3 class="text-lg font-semibold" id="kramkit-hyva-title-<?= $escaper->escapeHtmlAttr($position) ?>"></h3>
+    <p hidden class="text-red-700" data-kramkit-hyva-error role="alert" tabindex="-1"></p>
+    <div class="space-y-4" data-kramkit-hyva-controls></div>
+</section>

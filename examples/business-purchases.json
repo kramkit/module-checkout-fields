@@ -1,0 +1,31 @@
+[
+    {
+        "code": "business_order",
+        "type": "checkbox",
+        "label": "I am ordering for a business",
+        "customer": true
+    },
+    {
+        "code": "cost_centre",
+        "label": "Cost centre",
+        "type": "text",
+        "required": true,
+        "maxLength": 40,
+        "hint": "Use the internal code from your purchasing team.",
+        "conditions": {"parent": "business_order", "equals": "1"},
+        "customer": true
+    },
+    {
+        "code": "receiving_services",
+        "label": "Receiving facilities",
+        "type": "multiselect",
+        "position": "payment",
+        "options": [
+            {"value": "dock", "label": "Loading dock"},
+            {"value": "lift", "label": "Freight lift"},
+            {"value": "staff", "label": "Receiving staff"}
+        ],
+        "conditions": {"parent": "business_order", "equals": "1", "cart": "physical", "minSubtotal": "100.00"},
+        "grid": true
+    }
+]

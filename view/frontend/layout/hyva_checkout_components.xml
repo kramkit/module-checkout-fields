@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="checkout.shipping.section">
+            <block name="kramkit.checkout.fields.hyva.shipping" after="-"
+                   ifconfig="kramkit_checkoutfields/general/enabled"
+                   template="KramKit_CheckoutFields::hyva/fields.phtml">
+                <arguments>
+                    <argument name="position" xsi:type="string">shipping</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="checkout.payment.section">
+            <block name="kramkit.checkout.fields.hyva.payment" after="-"
+                   ifconfig="kramkit_checkoutfields/general/enabled"
+                   template="KramKit_CheckoutFields::hyva/fields.phtml">
+                <arguments>
+                    <argument name="position" xsi:type="string">payment</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

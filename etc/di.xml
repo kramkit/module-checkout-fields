@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Api\ShippingInformationManagementInterface">
+        <plugin name="kramkit_checkout_fields_shipping" type="KramKit\CheckoutFields\Plugin\Shipping"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Payment">
+        <plugin name="kramkit_checkout_fields_payment" type="KramKit\CheckoutFields\Plugin\Payment"/>
+    </type>
+    <virtualType name="Magento\Sales\Model\ResourceModel\Order\Grid">
+        <arguments>
+            <argument name="columns" xsi:type="array">
+                <item name="kramkit_field_summary" xsi:type="string">sales_order.kramkit_field_summary</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Sales\Block\Order\Email\Items">
+        <plugin name="kramkit_checkout_fields_email" type="KramKit\CheckoutFields\Plugin\Email"/>
+    </type>
+    <preference for="KramKit\CheckoutFields\Api\OrderAnswersInterface" type="KramKit\CheckoutFields\Model\OrderAnswers"/>
+    <type name="Magento\Sales\Model\Order\Pdf\Invoice">
+        <plugin name="kramkit_checkout_fields_document_pdf" sortOrder="1000" type="KramKit\CheckoutFields\Plugin\DocumentPdf"/>
+    </type>
+    <type name="Magento\Sales\Model\Order\Pdf\Shipment">
+        <plugin name="kramkit_checkout_fields_document_pdf" sortOrder="1000" type="KramKit\CheckoutFields\Plugin\DocumentPdf"/>
+    </type>
+    <type name="Magento\Sales\Model\Order\Pdf\Creditmemo">
+        <plugin name="kramkit_checkout_fields_document_pdf" sortOrder="1000" type="KramKit\CheckoutFields\Plugin\DocumentPdf"/>
+    </type>
+    <type name="Magento\Sales\Block\Order\Email\Invoice\Items">
+        <plugin name="kramkit_checkout_fields_email" type="KramKit\CheckoutFields\Plugin\Email"/>
+    </type>
+    <type name="Magento\Sales\Block\Order\Email\Shipment\Items">
+        <plugin name="kramkit_checkout_fields_email" type="KramKit\CheckoutFields\Plugin\Email"/>
+    </type>
+    <type name="Magento\Sales\Block\Order\Email\Creditmemo\Items">
+        <plugin name="kramkit_checkout_fields_email" type="KramKit\CheckoutFields\Plugin\Email"/>
+    </type>
+</config>
