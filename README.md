@@ -1,5 +1,7 @@
 # KramKit Checkout Fields & Order Attributes
 
+> [Guided demo](https://kramkit.com/extensions/checkout-fields/#demo) · [Screenshots](https://kramkit.com/extensions/checkout-fields/#extension-screenshots-title) · [Installation](https://kramkit.com/extensions/checkout-fields/#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/?service=install&module=checkout-fields)
+
 Build checkout forms in Admin, preview conditional questions and keep the answers with each order. Merchants can request artwork, packing details and purchase references, search orders by answer, correct a value with an audit trail and show selected details on sales documents. All features are available under the MIT license.
 
 **Version 2.0.0** · **MIT** · **Magento 2** · **PHP 8.2 or later within the store's supported PHP range**
