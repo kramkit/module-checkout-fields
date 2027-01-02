@@ -1,5 +1,11 @@
 # Release notes
 
+## 2.0.1-rc.1
+
+Checkout rejects incomplete file uploads before saving them. A single lookup retrieves attachment names for the current cart, customer and store.
+
+Use the normal Magento deployment process and clean the affected caches. Verify this prerelease in staging.
+
 ## 2.0.0
 
 - Added Hyvä Checkout support, drag and drop, keyboard ordering and a conditional preview.
