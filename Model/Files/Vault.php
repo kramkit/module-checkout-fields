@@ -51,19 +51,28 @@ class Vault
     /** Only an unclaimed file belonging to the same cart, account, field and store can enter a draft. */
     public function resolve(Quote $quote, array $rows, bool $strict = true): array
     {
+        $hashes = [];
         foreach ($rows as $i => $row) {
-            if ($row['type'] !== 'file') {
-                continue;
+            if ($row['type'] === 'file') {
+                $hashes[$i] = hash('sha256', $row['value']);
             }
-            $db = $this->resource->getConnection('sales');
-            $filename = $db->fetchOne($db->select()
-                ->from($this->resource->getTableName(self::TABLE), ['filename'])
-                ->where('token_hash = ?', hash('sha256', $row['value']))
-                ->where('field_code = ?', $row['code'])
-                ->where('quote_id = ?', (int)$quote->getId())
-                ->where('customer_id = ?', (int)$quote->getCustomerId())
-                ->where('store_id = ?', (int)$quote->getStoreId())
-                ->where('order_id IS NULL')->where('created_at >= ?', $this->cutoff()));
+        }
+        if (!$hashes) {
+            return array_values($rows);
+        }
+        $db = $this->resource->getConnection('sales');
+        $stored = $db->fetchAll($db->select()
+            ->from($this->resource->getTableName(self::TABLE), ['token_hash', 'field_code', 'filename'])
+            ->where('token_hash IN (?)', array_values(array_unique($hashes)))
+            ->where('quote_id = ?', (int)$quote->getId())
+            ->where('customer_id = ?', (int)$quote->getCustomerId())
+            ->where('store_id = ?', (int)$quote->getStoreId())
+            ->where('order_id IS NULL')->where('created_at >= ?', $this->cutoff()));
+        $files = array_column($stored, null, 'token_hash');
+        foreach ($hashes as $i => $hash) {
+            $row = $rows[$i];
+            $file = $files[$hash] ?? null;
+            $filename = ($file['field_code'] ?? null) === $row['code'] ? $file['filename'] : null;
             $name = $filename ? $this->cipher->decrypt($filename) : '';
             if ($name === '') {
                 if ($strict) {

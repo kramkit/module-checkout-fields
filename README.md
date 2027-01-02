@@ -2,9 +2,15 @@
 
 > [Guided demo](https://kramkit.com/extensions/checkout-fields/#demo) · [Screenshots](https://kramkit.com/extensions/checkout-fields/#extension-screenshots-title) · [Installation](https://kramkit.com/extensions/checkout-fields/#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/?service=install&module=checkout-fields)
 
+## 2.0.1-rc.1 · Staging release
+
+Checkout rejects incomplete file uploads before saving them. A single lookup retrieves attachment names for the current cart, customer and store.
+
+Test on a staging copy before production use. Use the normal Magento deployment process and clean the affected caches.
+
 Build checkout forms in Admin, preview conditional questions and keep the answers with each order. Merchants can request artwork, packing details and purchase references, search orders by answer, correct a value with an audit trail and show selected details on sales documents. All features are available under the MIT license.
 
-**Version 2.0.0** · **MIT** · **Magento 2** · **PHP 8.2 or later within the store's supported PHP range**
+**Version 2.0.1-rc.1** · **MIT** · **Magento 2** · **PHP 8.2 or later within the store's supported PHP range**
 
 ## Install
 

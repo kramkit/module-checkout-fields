@@ -36,17 +36,25 @@ class Upload implements HttpPostActionInterface
             }
             $quote = $this->session->getQuote();
             $code = $this->request->getPostValue('code');
-            $form = $this->checkout->form($quote);
-            $fields = array_column($form['fields'] ?? [], 'type', 'code');
             $file = $this->request->getFiles('file');
             if (!$quote->getId() || !$quote->getIsActive() || !$quote->getItemsCount()
-                || !is_string($code) || ($fields[$code] ?? null) !== 'file'
-                || ($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_string($file['tmp_name'])
-                || !is_uploaded_file($file['tmp_name']) || $file['size'] > Sanitizer::MAX_BYTES
+                || !is_string($code) || !is_array($file) || ($file['error'] ?? null) !== UPLOAD_ERR_OK
+                || !is_string($file['tmp_name'] ?? null) || !is_string($file['name'] ?? null)
+                || !is_int($file['size'] ?? null) || $file['size'] < 1 || $file['size'] > Sanitizer::MAX_BYTES
+                || !is_uploaded_file($file['tmp_name'])
             ) {
                 throw new LocalizedException(__('Check the file and cart. The upload limit is 2 MiB.'));
             }
-            $data = $this->vault->store($quote, $code, $file['name'], (string)file_get_contents($file['tmp_name']));
+            $form = $this->checkout->form($quote);
+            $fields = array_column($form['fields'] ?? [], 'type', 'code');
+            if (($fields[$code] ?? null) !== 'file') {
+                throw new LocalizedException(__('Check the file and cart. The upload limit is 2 MiB.'));
+            }
+            $bytes = @file_get_contents($file['tmp_name'], false, null, 0, Sanitizer::MAX_BYTES + 1);
+            if ($bytes === false || strlen($bytes) !== $file['size']) {
+                throw new LocalizedException(__('Check the file and cart. The upload limit is 2 MiB.'));
+            }
+            $data = $this->vault->store($quote, $code, $file['name'], $bytes);
             return $result->setData(['success' => true] + $data);
         } catch (LocalizedException $error) {
             return $result->setHttpResponseCode(400)->setData(['success' => false, 'message' => $error->getMessage()]);
